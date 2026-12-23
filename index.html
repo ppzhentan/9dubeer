@@ -1,215 +1,79 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>9du.beer - Coming Soon</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Segoe UI', sans-serif;
-            background: #1a0f00;
-            color: #fff;
-            height: 100vh;
-            overflow: hidden;
-        }
-
-        .container {
-            height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            position: relative;
-        }
-
-        .beer-mug {
-            width: 200px;
-            height: 300px;
-            position: relative;
-            margin-bottom: 2rem;
-        }
-
-        .mug {
-            width: 100%;
-            height: 240px;
-            background: rgba(255, 255, 255, 0.1);
-            border: 8px solid #f8b862;
-            border-radius: 10px 10px 20px 20px;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .handle {
-            width: 50px;
-            height: 100px;
-            border: 8px solid #f8b862;
-            border-left: none;
-            position: absolute;
-            right: -50px;
-            top: 50px;
-            border-radius: 0 20px 20px 0;
-        }
-
-        .beer {
-            width: 100%;
-            height: 80%;
-            background: linear-gradient(45deg, #f39c12, #f1c40f);
-            position: absolute;
-            bottom: 0;
-            animation: fill 3s ease-out infinite;
-        }
-
-        .foam {
-            width: 100%;
-            height: 60px;
-            background: white;
-            position: absolute;
-            bottom: 80%;
-            filter: blur(5px);
-            animation: foam 3s ease-out infinite;
-        }
-
-        .bubbles {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-        }
-
-        .bubble {
-            position: absolute;
-            background: rgba(255, 255, 255, 0.4);
-            border-radius: 50%;
-            animation: bubble 2s infinite;
-        }
-
-        @keyframes fill {
-            0%, 100% { transform: translateY(5px); }
-            50% { transform: translateY(-5px); }
-        }
-
-        @keyframes foam {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.05); }
-        }
-
-        @keyframes bubble {
-            0% {
-                transform: translateY(100%);
-                opacity: 0;
-            }
-            50% {
-                opacity: 1;
-            }
-            100% {
-                transform: translateY(-100%);
-                opacity: 0;
-            }
-        }
-
-        .logo {
-            font-size: 5rem;
-            font-weight: bold;
-            color: #f8b862;
-            text-shadow: 0 0 20px rgba(243, 156, 18, 0.5);
-            margin-bottom: 1rem;
-            position: relative;
-        }
-
-        .tagline {
-            font-size: 1.5rem;
-            color: #f8b862;
-            opacity: 0.8;
-            margin-bottom: 2rem;
-        }
-
-        .coming-soon {
-            font-size: 1.8rem;
-            letter-spacing: 4px;
-            text-transform: uppercase;
-            color: #fff;
-            animation: glow 2s infinite;
-        }
-
-        @keyframes glow {
-            0%, 100% { text-shadow: 0 0 10px rgba(255,255,255,0.5); }
-            50% { text-shadow: 0 0 20px rgba(255,255,255,0.8); }
-        }
-
-        @media (max-width: 768px) {
-            .beer-mug {
-                width: 150px;
-                height: 225px;
-            }
-            .mug {
-                height: 180px;
-            }
-            .handle {
-                width: 40px;
-                height: 80px;
-                right: -40px;
-                top: 40px;
-            }
-            .logo {
-                font-size: 3rem;
-            }
-            .tagline {
-                font-size: 1.2rem;
-            }
-            .coming-soon {
-                font-size: 1.4rem;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#001807">
+<title>9DU.BEER — 冰爽刚刚好</title>
+<meta name="description" content="9° 冰爽啤酒独立概念页。听一声开瓶，读懂瓶标上的 9°，看看今晚的佐餐灵感。">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+<script defer src="effects.js"></script>
+<script defer src="app.js"></script>
 </head>
 <body>
-    <div class="container">
-        <div class="beer-mug">
-            <div class="mug">
-                <div class="beer"></div>
-                <div class="foam"></div>
-                <div class="bubbles"></div>
-            </div>
-            <div class="handle"></div>
-        </div>
-        <div class="logo">9du.beer</div>
-        <div class="tagline">9度 - 恰到好处的醉意</div>
-        <div class="coming-soon">即将上线</div>
-    </div>
-
-    <script>
-        function createBubbles() {
-            const bubblesContainer = document.querySelector('.bubbles');
-            const numberOfBubbles = 20;
-
-            for (let i = 0; i < numberOfBubbles; i++) {
-                const bubble = document.createElement('div');
-                bubble.className = 'bubble';
-                
-                // Random size between 4 and 8 pixels
-                const size = Math.random() * 4 + 4;
-                bubble.style.width = `${size}px`;
-                bubble.style.height = `${size}px`;
-                
-                // Random position
-                bubble.style.left = `${Math.random() * 100}%`;
-                
-                // Random animation duration between 2 and 4 seconds
-                bubble.style.animationDuration = `${Math.random() * 2 + 2}s`;
-                
-                // Random animation delay
-                bubble.style.animationDelay = `${Math.random() * 2}s`;
-                
-                bubblesContainer.appendChild(bubble);
-            }
-        }
-
-        createBubbles();
-    </script>
+<main id="show" aria-label="9DU.BEER">
+<header>
+<a href="#ice" class="logo" aria-label="9DU.BEER">
+<svg viewBox="0 0 224 42" fill="currentColor" aria-hidden="true">
+<g transform="translate(9 1) skewX(-13)" fill-rule="evenodd">
+<path d="M0 0H29V40H1V31H19V26H0ZM10 9V18H19V9Z"/>
+<path d="M33 0H54L62 8V32L54 40H33ZM43 9V31H49L52 28V12L49 9Z"/>
+<path d="M66 0H76V31H85V0H95V33L88 40H73L66 33Z"/>
+<g fill="var(--lime)">
+<path d="M99 31H108V40H99Z"/>
+<path d="M112 7H132L137 12V21L134 24L137 27V35L132 40H112ZM121 14V20H128V14ZM121 27V33H128V27Z"/>
+<path d="M140 7H162V14H149V20H160V27H149V33H162V40H140ZM165 7H187V14H174V20H185V27H174V33H187V40H165Z"/>
+<path d="M190 7H210L215 12V24L210 29L216 40H206L201 29H199V40H190ZM199 14V22H206V14Z"/>
+</g></g>
+</svg></a>
+<nav aria-label="主导航">
+<a href="#ice" aria-current="page" data-en="Ice Cold">冰爽时刻</a>
+<a href="#label" data-en="Behind 9°">认识 9°</a>
+<a href="#food" data-en="Food Pairing">美食搭配</a>
+</nav>
+<div class="languages">
+<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12H22"/></svg>
+<button lang="zh-CN" aria-pressed="true" aria-label="中文">中</button><span>/</span><button lang="en" aria-pressed="false" aria-label="English">EN</button>
+</div>
+<button class="menu" aria-label="打开导航" aria-expanded="false"><i></i><i></i></button>
+</header>
+<div class="slides" aria-live="polite">
+<section id="ice" class="page active">
+<div class="cover"><picture><source srcset="portrait.webp" media="(max-aspect-ratio: 9/10)"><img fetchpriority="high" src="ice.webp" alt=""></picture></div>
+<div class="copy">
+<div class="eyebrow"><svg viewBox="0 0 32 32" width="25" height="25" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path id="flake" d="M16 1V31M12 4L16 8L20 4M12 28L16 24L20 28"/><use href="#flake" transform="rotate(60 16 16)"/><use href="#flake" transform="rotate(120 16 16)"/></svg><span data-en="9° ICED BEER">9° 冰爽啤酒</span></div>
+<h1><img src="title.webp" fetchpriority="high" alt="冰爽刚刚好"><span lang="en">Ice cold.<br>Just right.</span></h1>
+<audio preload="auto" src="pop.mp3"></audio>
+</div>
+</section>
+<section id="label" class="page" inert>
+<div class="cover"><img src="beer.webp" alt=""></div>
+<div class="copy">
+<div class="eyebrow" data-en="BEHIND THE LABEL">读懂瓶标</div>
+<h2 data-en="What does">瓶上的</h2><strong data-en="9° mean?">9° 是什么？</strong>
+<p data-en="9°P describes the wort before fermentation. Every 100 g contains 9 g of dissolved extract. For alcohol content, look for % vol on the label.">9°P 指原麦汁浓度。发酵前，每 100 克麦汁中含有 9 克可溶性浸出物。想知道酒精度，看瓶标上的 %vol。</p>
+<audio preload="auto" src="pour.mp3"></audio>
+</div>
+</section>
+<section id="food" class="page" inert>
+<div class="cover"><img src="pairing.webp" alt=""></div>
+<div class="copy">
+<div class="eyebrow" data-en="FOOD PAIRING">今晚的搭配</div>
+<h2 data-en="Chargrilled">炭烤鸡串</h2><strong data-en="with lime">配青柠</strong>
+<p data-en="Squeeze fresh lime over sizzling chicken skewers. The citrus cuts through the rich glaze, leaving a hint of char and a crisp malt finish.">鸡串烤到边缘微焦，趁热挤上几滴青柠汁。酸香收住了酱汁的甜，炭火香和清淡的麦香就更分明了。</p>
+<audio preload="auto" src="grill.mp3"></audio>
+</div>
+</section>
+</div>
+<footer>
+<div class="pager">
+<button class="prev" aria-label="上一屏"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 5L8 12L15 19"/></svg></button>
+<button class="next" aria-label="下一屏"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 5L16 12L9 19"/></svg></button>
+<div class="counter"><b>01</b><div class="rail"><div></div></div>03</div>
+</div>
+<div class="note"><span>18+</span><div><span class="disclaimer" data-en="Enjoy responsibly">理性饮酒</span><i> · </i><em data-en="No underage drinking">未成年人请勿饮酒</em></div></div>
+</footer>
+</main>
 </body>
 </html>
